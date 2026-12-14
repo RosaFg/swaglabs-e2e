@@ -24,6 +24,11 @@ public class CartPage extends BasePage {
         return wait.until(org.openqa.selenium.support.ui.ExpectedConditions.invisibilityOfElementLocated(id("test-REMOVE")));
     }
 
+    public void continueShopping() {
+        visible(title);
+        driver.findElement(scrollTo("test-CONTINUE SHOPPING")).click();
+    }
+
     public void checkout() {
         driver.findElement(scrollTo("test-CHECKOUT")).click();
     }

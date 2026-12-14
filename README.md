@@ -4,7 +4,7 @@ Pruebas automatizadas de la app de demostración **Swag Labs** (Sauce Labs), esc
 
 **Tecnologías:** Java 17 · Appium 3 (UiAutomator2) · Selenium 4 · Cucumber 7 · JUnit 5 · Maven
 
-**Última ejecución local:** 9 pruebas, 0 fallos, en un emulador Pixel 8 Pro.
+**Última ejecución local:** 17 pruebas, 0 fallos, en un emulador Pixel 8 Pro.
 
 ## Capturas
 
@@ -23,6 +23,8 @@ Pruebas automatizadas de la app de demostración **Swag Labs** (Sauce Labs), esc
 | `compra.feature` | Compra completa y usuario bloqueado |
 | `login.feature` | Usuario vacío, contraseña vacía, contraseña incorrecta y cierre de sesión |
 | `carrito.feature` | Agregar dos productos, quitar un producto y checkout sin nombre |
+| `catalogo.feature` | Ordenar por nombre y precio, y ver el detalle de un producto |
+| `checkout.feature` | Apellido vacío, código postal vacío, total con impuestos y seguir comprando |
 
 ## Requisitos
 

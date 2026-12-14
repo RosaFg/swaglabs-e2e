@@ -1,5 +1,6 @@
 package com.qa.pages;
 
+import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.By;
 
 public class CheckoutPage extends BasePage {
@@ -14,6 +15,11 @@ public class CheckoutPage extends BasePage {
         type(zip, postal);
         try { driver.hideKeyboard(); } catch (Exception ignored) { /* teclado ya oculto */ }
         tap(continueBtn);
+    }
+
+    public String summaryText(String expected) {
+        visible(AppiumBy.androidUIAutomator("new UiSelector().text(\"CHECKOUT: OVERVIEW\")"));
+        return visible(scrollToText(expected)).getText();
     }
 
     public void finish() {

@@ -2,6 +2,7 @@ package com.qa.pages;
 
 import io.appium.java_client.AppiumBy;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class ProductsPage extends BasePage {
     private final By title = AppiumBy.androidUIAutomator("new UiSelector().text(\"PRODUCTS\")");
@@ -30,6 +31,24 @@ public class ProductsPage extends BasePage {
     public void logout() {
         tap(id("test-Menu"));
         tap(id("test-LOGOUT"));
+    }
+
+    public void sortBy(String option) {
+        tap(id("test-Modal Selector Button"));
+        tap(AppiumBy.androidUIAutomator("new UiSelector().text(\"" + option + "\")"));
+    }
+
+    public void waitForFirstProduct(String name) {
+        wait.until(ExpectedConditions.textToBe(
+                AppiumBy.xpath("(//*[@content-desc='test-Item title'])[1]"), name));
+    }
+
+    public String firstPrice() {
+        return visible(AppiumBy.xpath("(//*[@content-desc='test-Price'])[1]")).getText();
+    }
+
+    public void openProduct(String name) {
+        visible(AppiumBy.androidUIAutomator("new UiSelector().text(\"" + name + "\")")).click();
     }
 
     public void openCart() {
